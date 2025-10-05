@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archana Mehrotra - Life Coach | Transform Mind. Transform Life.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+        .section {
+            padding: 50px 0;
+            position: relative;
+        }
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            font-size: 2.8rem;
+            color: #2c3e50;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: #666;
+        }
+        /* Enhanced Hero Section with Parallax */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+            
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .hero::before {
+            content: '';
+            
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            
+            background-size: cover;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%);
+            z-index: -1;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease;
+        }
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        .hero-image {
+            max-width: 600px;
+            margin: 60px auto 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            animation: none;
+        }
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Problem Section */
+        .problem-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        .problem-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .problem-item {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-left: 5px solid #667eea;
+            transform: translateX(-50px);
+            opacity: 0;
+            animation: slideInRight 0.6s forwards;
+        }
+        .problem-item:nth-child(2) { animation-delay: 0.1s; }
+        .problem-item:nth-child(3) { animation-delay: 0.2s; }
+        .problem-item:nth-child(4) { animation-delay: 0.3s; }
+        .problem-item:nth-child(5) { animation-delay: 0.4s; }
+        /* Solution Section */
+        .solution-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .program-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideInUp 0.8s forwards;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        .program-card h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        .program-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        /* Program Details */
+        .program-detail {
+            background: white;
+            margin: 40px 0;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .parent-program-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .parent-program-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        .parent-program-text {
+            flex: 1;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+        .parent-program-photo {
+            flex: 0 0 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+        .parent-program-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .program-content {
+            padding: 40px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .feature-card h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        /* Social Proof */
+        .social-proof {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .social-proof::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('img/3.png') no-repeat center center;
+            opacity: 0.1;
+            background-size: cover;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideInUp 0.6s forwards;
+        }
+        .stat-card:nth-child(2) { animation-delay: 0.1s; }
+        .stat-card:nth-child(3) { animation-delay: 0.2s; }
+        .stat-card:nth-child(4) { animation-delay: 0.3s; }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .testimonial {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: rgba(102, 126, 234, 0.1);
+            font-family: serif;
+        }
+        .testimonial-author {
+            font-weight: 600;
+            color: #667eea;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        /* Guarantees */
+        .guarantees {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        .guarantees-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .guarantee-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .guarantee-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .guarantee-item i {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: block;
+        }
+        /* Certifications Section */
+        .certifications {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 80px 0;
+        }
+        .certifications-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .certifications-image {
+            flex: 0 0 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .certifications-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .certifications-content {
+            flex: 1;
+        }
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .certification-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .certification-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .certification-item i {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .certification-item h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        /* Instagram Section */
+        .instagram-section {
+            background: white;
+            padding: 100px 0;
+        }
+        .instagram-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .instagram-post {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            height: 300px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        .instagram-post img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .instagram-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 25px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        .instagram-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .instagram-post:hover img {
+            transform: scale(1.05);
+        }
+        .instagram-post:hover .instagram-overlay {
+            transform: translateY(0);
+        }
+        .instagram-caption {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .instagram-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        .instagram-follow {
+            text-align: center;
+            margin-top: 50px;
+        }
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+            background-size: cover;
+        }
+        .final-cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 80px 0 40px;
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        .contact-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+        }
+        .contact-item i {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .section {
+                padding: 80px 0;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            .program-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+            .parent-program-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .parent-program-photo {
+                flex: 0 0 auto;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .certifications-container {
+                flex-direction: column;
+            }
+            .certifications-image {
+                flex: 0 0 auto;
+                max-width: 100%;
+            }
+        }
+        .checkmark {
+            color: #27ae60;
+            margin-right: 10px;
+        }
+        .star {
+            color: #f39c12;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 50px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px; max-width: 480px;">
+            <h1 style="font-size: 3.8rem; margin-bottom: 20px; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.2); line-height: 1.2;">
+                Transform Mind. Transform Life.
+            </h1>
+            <p style="font-size: 1.3rem; margin-bottom: 30px; opacity: 0.9; line-height: 1.6;">
+                Helping children overcome learning struggles, empowering parents to create harmony at home, and training teachers to build six-figure careers while making a lasting impact.
+            </p>
+            <div class="hero-buttons" style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px;">
+                <a href="#consultation" class="btn" style="padding: 15px 30px; font-size: 16px;">Book Your Free Consultation</a>
+                <a href="#parent-program" class="btn btn-outline" style="padding: 15px 30px; font-size: 16px;">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-image" style="flex: 1; min-width: 300px; max-width: 600px; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.3);">
+            <img src="img/1.jpg" alt="Archana Mehrotra in a session" style="width: 100%; height: auto; display: block; transition: transform 0.5s ease;">
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    
+    
+    .hero:hover .hero-image {
+        
+    }
+    
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero {
+            padding: 80px 0;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+        }
+        
+        .hero-buttons {
+            justify-content: center;
+        }
+        
+        .btn {
+            width: 100%;
+            margin: 5px 0;
+        }
+        
+        .hero-image {
+            max-width: 100%;
+            margin-top: 30px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .hero h1 {
+            font-size: 2rem;
+        }
+        
+        .hero p {
+            font-size: 1rem;
+        }
+    }
+</style> 
+    <!-- Problem Section -->
+    <section class="section problem-section">
+        <div class="container">
+            <h2 class="section-title">Does this sound familiar?</h2>
+            <div class="problem-list">
+                <div class="problem-item">
+                    <p><i class="fas fa-exclamation-triangle" style="color: #e74c3c; margin-right: 10px;"></i>Your child struggles with reading, writing, or math.</p>
+                </div>
+                <div class="problem-item">
+                    <p><i class="fas fa-exclamation-triangle" style="color: #e74c3c; margin-right: 10px;"></i>Focus, memory, and organization feel like a daily battle.</p>
+                </div>
+                <div class="problem-item">
+                    <p><i class="fas fa-exclamation-triangle" style="color: #e74c3c; margin-right: 10px;"></i>Emotions run high at home — guilt, stress, and frustration.</p>
+                </div>
+                <div class="problem-item">
+                    <p><i class="fas fa-exclamation-triangle" style="color: #e74c3c; margin-right: 10px;"></i>As a parent, you feel helpless.</p>
+                </div>
+                <div class="problem-item">
+                    <p><i class="fas fa-exclamation-triangle" style="color: #e74c3c; margin-right: 10px;"></i>As a teacher, you feel underprepared.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px; font-size: 1.2rem; color: #666;">
+                <p>You're not alone. Thousands of families and educators face the same challenges. But the good news is — there's a proven way forward.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Solution Section -->
+    <section class="section solution-section">
+        <div class="container">
+            <h2 class="section-title">A Proven Path to Academic Breakthroughs</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 40px; color: #555; max-width: 800px; margin-left: auto; margin-right: auto;">
+                We've designed two powerful programs to create transformation at every level:
+            </p>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h3>Parent–Child Success Program (6 Months)</h3>
+                    <p>For parents who want their children to excel academically and emotionally — while building a stronger parent–child bond.</p>
+                    <div class="program-buttons">
+                        <a href="#parent-program" class="btn">Apply Now</a>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <h3>Certified Special Educator Program (3 Months)</h3>
+                    <p>For parents and teachers who want to master strategies to help children thrive, and build a profitable six-figure career doing it.</p>
+                    <div class="program-buttons">
+                        <a href="#educator-program" class="btn">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Parent-Child Success Program -->
+    <section class="section" id="parent-program">
+        <div class="container">
+            <div class="program-detail">
+                <div class="program-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px 40px; border-radius: 15px 15px 0 0; text-align: center;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Your Child's Growth. Your Peace of Mind.</h2>
+                    <p style="font-size: 1.2rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">
+                        I help kids with learning difficulties and their parents overcome emotional instability, victimhood, and frustration — so they can achieve academic success with confidence and create a joyful parent–child bond.
+                    </p>
+                </div>
+                <div class="program-content" style="padding: 50px 40px; background: white;">
+                    <h3 style="font-size: 1.8rem; color: #2c3e50; margin-bottom: 25px; display: flex; align-items: center;">
+                        <i class="fas fa-cogs" style="color: #667eea; margin-right: 12px; font-size: 1.5rem;"></i> Program Structure
+                    </h3>
+                    <ul style="margin: 25px 0; padding-left: 30px; font-size: 1.1rem; line-height: 1.8;">
+                        <li style="margin-bottom: 12px; color: #555;">6 Months</li>
+                        <li style="margin-bottom: 12px; color: #555;">3 Child Sessions per week (Mon, Wed, Fri)</li>
+                        <li style="margin-bottom: 12px; color: #555;">1 Parent–Child Session per week (Sat)</li>
+                        <li style="color: #555;">One-to-one coaching + personalized plans + ongoing WhatsApp support</li>
+                    </ul>
+                    <h3 style="font-size: 1.8rem; color: #2c3e50; margin: 45px 0 25px; display: flex; align-items: center;">
+                        <i class="fas fa-exclamation-circle" style="color: #e74c3c; margin-right: 12px; font-size: 1.5rem;"></i> Problems We Solve
+                    </h3>
+                    <div class="features-grid">
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #e74c3c; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-book" style="color: #e74c3c; margin-right: 10px; font-size: 1.2rem;"></i> Academic Struggles
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Struggles with alphabets, words, comprehension, or writing</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #e74c3c; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-brain" style="color: #e74c3c; margin-right: 10px; font-size: 1.2rem;"></i> Cognitive Challenges
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Poor memory, focus, and recall</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #e74c3c; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-calculator" style="color: #e74c3c; margin-right: 10px; font-size: 1.2rem;"></i> Math Difficulties
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Challenges with math concepts & number recognition</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #e74c3c; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-clipboard-list" style="color: #e74c3c; margin-right: 10px; font-size: 1.2rem;"></i> Behavioral Issues
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Lack of organization and discipline</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #e74c3c; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-user-friends" style="color: #e74c3c; margin-right: 10px; font-size: 1.2rem;"></i> Parent Stress
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Parents feeling guilty, stressed, or disconnected</p>
+                        </div>
+                    </div>
+                    <h3 style="font-size: 1.8rem; color: #2c3e50; margin: 45px 0 25px; display: flex; align-items: center;">
+                        <i class="fas fa-gift" style="color: #27ae60; margin-right: 12px; font-size: 1.5rem;"></i> What You Get
+                    </h3>
+                    <div class="features-grid">
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-book-open" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Reading Mastery
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Reading mastery and story-based comprehension</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-pen" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Writing Confidence
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Writing confidence and fine motor development</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-calculator" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Math Made Simple
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Math made simple, step by step</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-brain" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Memory Boosters
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Memory & focus boosters</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-user-friends" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Parent Empowerment
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Parent empowerment sessions for stress-free support</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-heart" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Family Bonds
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Stronger family bonds & emotional stability</p>
+                        </div>
+                    </div>
+                    <h3 style="font-size: 1.8rem; color: #2c3e50; margin: 45px 0 25px; display: flex; align-items: center;">
+                        <i class="fas fa-trophy" style="color: #f39c12; margin-right: 12px; font-size: 1.5rem;"></i> Results You Can Expect
+                    </h3>
+                    <div class="features-grid">
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #f39c12; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-chart-line" style="color: #f39c12; margin-right: 10px; font-size: 1.2rem;"></i> Academic Improvements
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Academic improvements in reading, writing & math</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #f39c12; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-bullseye" style="color: #f39c12; margin-right: 10px; font-size: 1.2rem;"></i> Improved Focus
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Improved focus, concentration & organization</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #f39c12; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-smile" style="color: #f39c12; margin-right: 10px; font-size: 1.2rem;"></i> Confident Kids
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">Confident kids and calmer parents</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #f39c12; transition: all 0.3s ease;">
+                            <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                                <i class="fas fa-home" style="color: #f39c12; margin-right: 10px; font-size: 1.2rem;"></i> Family Harmony
+                            </h4>
+                            <p style="color: #666; line-height: 1.6;">A joyful parent–child relationship</p>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid #eee;">
+                        <a href="#consultation" class="btn" style="padding: 18px 40px; font-size: 18px;">Apply Now – Parent–Child Success Program</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Certified Special Educator Program -->
+<section class="section" id="educator-program">
+    <div class="container">
+        <div class="program-detail">
+            <div class="program-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px 40px; border-radius: 15px 15px 0 0; text-align: center;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Become a Certified Special Educator. Create Impact. Build a Six-Figure Career.</h2>
+                <p style="font-size: 1.2rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">Help children with learning difficulties thrive, empower parents with the right strategies, and create a rewarding career while making a difference.</p>
+            </div>
+            <div class="program-content" style="padding: 50px 40px; background: white;">
+                <h3 style="font-size: 1.8rem; color: #2c3e50; margin-bottom: 25px; display: flex; align-items: center;">
+                    <i class="fas fa-cogs" style="color: #667eea; margin-right: 12px; font-size: 1.5rem;"></i> Program Structure
+                </h3>
+                <ul style="margin: 25px 0; padding-left: 30px; font-size: 1.1rem; line-height: 1.8;">
+                    <li style="margin-bottom: 12px; color: #555;">3 Months | 3 Sessions/Week (1 Hour Each)</li>
+                    <li style="margin-bottom: 12px; color: #555;">One-to-one or small group (max 3–4)</li>
+                    <li style="color: #555;">Individualized learning plans + WhatsApp support</li>
+                </ul>
+                <h3 style="font-size: 1.8rem; color: #2c3e50; margin: 45px 0 25px; display: flex; align-items: center;">
+                    <i class="fas fa-graduation-cap" style="color: #27ae60; margin-right: 12px; font-size: 1.5rem;"></i> What You'll Learn
+                </h3>
+                <div class="features-grid">
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-search" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Early Detection
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Spot hidden learning difficulties early</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-lightbulb" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Tailored Strategies
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Tailored strategies for reading, writing, and math struggles</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-heart" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Confidence Building
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Boost self-esteem and confidence in children</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-universal-access" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Inclusive Education
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Inclusive classroom accommodations & IEP planning</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #27ae60; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-clipboard" style="color: #27ae60; margin-right: 10px; font-size: 1.2rem;"></i> Case Studies
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Case study creation with real children</p>
+                    </div>
+                </div>
+                <h3 style="font-size: 1.8rem; color: #2c3e50; margin: 45px 0 25px; display: flex; align-items: center;">
+                    <i class="fas fa-gift" style="color: #e74c3c; margin-right: 12px; font-size: 1.5rem;"></i> Bonuses (Worth ₹1,00,000+)
+                </h3>
+                <div class="features-grid">
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #e74c3c; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-spell-check" style="color: #e74c3c; margin-right: 10px; font-size: 1.2rem;"></i> Spelling Mastery
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Spelling Mastery Classes (₹50,000 value)</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #e74c3c; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-user-tie" style="color: #e74c3c; margin-right: 10px; font-size: 1.2rem;"></i> Life Coaching
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Life Coaching for Parents & Teachers (₹50,000 value)</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #e74c3c; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-file-alt" style="color: #e74c3c; margin-right: 10px; font-size: 1.2rem;"></i> IEP Templates
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Done-for-you IEP Templates</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #e74c3c; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-search-plus" style="color: #e74c3c; margin-right: 10px; font-size: 1.2rem;"></i> Screening Toolkit
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Screening Toolkit for early detection</p>
+                    </div>
+                </div>
+                <h3 style="font-size: 1.8rem; color: #2c3e50; margin: 45px 0 25px; display: flex; align-items: center;">
+                    <i class="fas fa-trophy" style="color: #f39c12; margin-right: 12px; font-size: 1.5rem;"></i> Results You Can Expect
+                </h3>
+                <div class="features-grid">
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #f39c12; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-user-graduate" style="color: #f39c12; margin-right: 10px; font-size: 1.2rem;"></i> Skilled Professional
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Confident, skilled Special Educator</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #f39c12; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-hands-helping" style="color: #f39c12; margin-right: 10px; font-size: 1.2rem;"></i> Impact Creation
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Ability to transform children & families</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #f39c12; transition: all 0.3s ease;">
+                        <h4 style="color: #2c3e50; margin-bottom: 18px; font-size: 1.3rem; display: flex; align-items: center;">
+                            <i class="fas fa-chart-line" style="color: #f39c12; margin-right: 10px; font-size: 1.2rem;"></i> Career Growth
+                        </h4>
+                        <p style="color: #666; line-height: 1.6;">Six-figure income potential</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid #eee;">
+                    <a href="#consultation" class="btn" style="padding: 18px 40px; font-size: 18px;">Enroll Now – Special Educator Program</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Social Proof -->
+    <section class="section social-proof">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Why Families & Educators Trust Archana Mehrotra</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">500+</span>
+                    <p>Clients Transformed</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">25+</span>
+                    <p>Years of Experience</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">98%</span>
+                    <p>Success Rate</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <p>Dedicated Care</p>
+                </div>
+            </div>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"My child went from failing in reading to reading full stories in just 3 months — and our home is peaceful again."</p>
+                    <div class="testimonial-author">- Parent Testimonial</div>
+                </div>
+                <div class="testimonial">
+                    <p>"This certification gave me tools I never had as a teacher. I now run my own successful practice."</p>
+                    <div class="testimonial-author">- Teacher Testimonial</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Guarantees -->
+    <section class="section guarantees">
+        <div class="container">
+            <h2 class="section-title">Our Guarantees</h2>
+            <div class="guarantees-grid">
+                <div class="guarantee-item">
+                    <i class="fas fa-key"></i>
+                    <h4>Lifetime Access</h4>
+                    <p>Lifetime access to all tools, templates, and updates</p>
+                </div>
+                <div class="guarantee-item">
+                    <i class="fas fa-sync-alt"></i>
+                    <h4>Fresh Resources</h4>
+                    <p>Always fresh — new strategies & resources added regularly</p>
+                </div>
+                <div class="guarantee-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>Extra Support</h4>
+                    <p>Extra support sessions if required post-program</p>
+                </div>
+                <div class="guarantee-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Confidence Guarantee</h4>
+                    <p>You'll walk out skilled, empowered, and confident</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Certifications and Accomplishments -->
+    <section class="section certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications & Accomplishments</h2>
+            <div class="certifications-container">
+                <div class="certifications-image">
+                    <img src="img/2.png" alt="Archana Mehrotra - Certifications">
+                </div>
+                <div class="certifications-content">
+                    <div class="certifications-grid">
+                        <div class="certification-item">
+                            <i class="fas fa-certificate"></i>
+                            <h4>Certified Life Coach</h4>
+                            <p>International Coaching Federation</p>
+                        </div>
+                        <div class="certification-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>Special Education Specialist</h4>
+                            <p>National Institute of Special Education</p>
+                        </div>
+                        <div class="certification-item">
+                            <i class="fas fa-award"></i>
+                            <h4>Educator Excellence</h4>
+                            <p>Education Excellence Award 2023</p>
+                        </div>
+                        <div class="certification-item">
+                            <i class="fas fa-user-graduate"></i>
+                            <h4>Child Development Expert</h4>
+                            <p>Child Psychology Institute</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Instagram Section -->
+    <section class="section instagram-section">
+        <div class="container">
+            <div class="instagram-header">
+                <h2 class="section-title">Join Our Community on Instagram</h2>
+                <p style="text-align: center; font-size: 1.2rem; color: #555; max-width: 700px; margin: 0 auto 40px;">
+                    We've conducted transformative workshops, shared success stories, and empowered families across the globe. 
+                    Follow us for daily inspiration, practical tips, and behind-the-scenes glimpses of our work.
+                </p>
+                <div style="text-align: center;">
+                    <a href="https://instagram.com/archanamehrotra" target="_blank" class="btn">
+                        <i class="fab fa-instagram"></i> Follow @archanamehrotra
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Final CTA -->
+    <!-- Final CTA -->
+    <section class="section final-cta" id="consultation">
+        <div class="container">
+            <h2>The First Step Towards Transformation Starts Here</h2>
+            <p style="font-size: 1.3rem; margin: 20px 0 40px; opacity: 0.9; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Every great change begins with one small decision.<br>
+                Let's make learning joyful. Let's make parenting stress-free. Let's make teaching rewarding.
+            </p>
+            <a href="#consultation" class="btn">Book Your Free Consultation Now</a>
+        </div>
+    </section>
+
+    <style>
+        .final-cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .final-cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+    </style>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h4>Phone</h4>
+                    <p>+91 9336276976</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email</h4>
+                    <p>m.archana15@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Sessions</h4>
+                    <p>Virtual & In-person</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Hours</h4>
+                    <p>Mon–Fri 9AM–6PM<br>Weekends by appointment</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Archana Mehrotra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Enhanced animations and effects
+        
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            // Animate sections on scroll
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(section);
+            });
+            // Form submission handler
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#consultation') {
+                        e.preventDefault();
+                        alert('Thank you for your interest! Please contact us at +91 9336276976 or m.archana15@gmail.com to book your free consultation.');
+                    }
+                });
+            });
+            // Add hover effects to cards
+            document.querySelectorAll('.program-card, .feature-card, .guarantee-item, .contact-item, .certification-item').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 15px 35px rgba(0,0,0,0.1)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+                });
+            });
+            // Animate stats numbers
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statNumbers = entry.target.querySelectorAll('.stat-number');
+                        statNumbers.forEach(stat => {
+                            const finalValue = stat.textContent.replace(/[^\d]/g, '');
+                            animateValue(stat, 0, parseInt(finalValue), 2000);
+                        });
+                    }
+                });
+            });
+            function animateValue(element, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const value = Math.floor(progress * (end - start) + start);
+                    element.textContent = value + (end === 98 ? '%' : (end === 100 ? '%' : '+'));
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+            document.querySelectorAll('.stat-card').forEach(card => {
+                statObserver.observe(card);
+            });
+            // Add floating animation to hero image
+            const heroImage = document.querySelector('.hero-image');
+            if (heroImage) {
+                heroImage.style.animation = none;
+            }
+            // Instagram feed hover effects
+            document.querySelectorAll('.instagram-post').forEach(post => {
+                post.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                    this.style.boxShadow = '0 25px 50px rgba(0,0,0,0.15)';
+                });
+                post.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                    this.style.boxShadow = '0 15px 35px rgba(0,0,0,0.1)';
+                });
+            });
+            // Add staggered animations to program cards
+            const programCards = document.querySelectorAll('.program-card');
+            programCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>
